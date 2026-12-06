@@ -14,7 +14,7 @@ export default function SectionEyebrow({
   return (
     <span
       className={`font-body text-xs font-medium uppercase tracking-[0.2em] ${
-        light ? "text-pink" : "text-pink-dark"
+        light ? "text-pink" : "text-pink-deeper"
       } ${className}`}
     >
       {children}

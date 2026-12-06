@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Button from "@/components/Button";
 import SectionEyebrow from "@/components/SectionEyebrow";
 import Photo from "@/components/Photo";
@@ -5,31 +6,71 @@ import Reveal from "@/components/Reveal";
 import ReviewsCarousel from "@/components/ReviewsCarousel";
 import InstagramGrid from "@/components/InstagramGrid";
 import { links } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta({
+  title: "Crzookie | Cookie & Ice Cream Shop in Huntington Beach, CA",
+  description:
+    "Warm cookies baked fresh all day, house ice cream, dirty sodas and milkshakes at 20972 Magnolia St, Huntington Beach. Order pickup online.",
+  path: "/",
+  absoluteTitle: true,
+});
 
 const featured = [
   {
     src: "/images/cookies.jpg",
     label: "COOKIE PHOTO",
+    alt: "Crzookie cookies",
     title: "Warm Cookies",
     body: "Thick, chewy, and baked to order in eight cookie flavors, plus minis. Best eaten warm.",
   },
   {
     src: "/images/ice-cream.jpg",
     label: "ICE CREAM PHOTO",
+    alt: "Scoops of Crzookie ice cream",
     title: "Ice Cream Scoops",
     body: "Fifteen house-made flavors including Kitty Kitty Bang Bang and Sea Salt Caramel Truffle.",
   },
   {
     src: "/images/dirty-sodas.jpg",
     label: "DIRTY SODA PHOTO",
+    alt: "Crzookie dirty sodas",
     title: "Dirty Sodas",
     body: "Your favorite sodas leveled up with flavored syrup and a splash of cream.",
   },
   {
     src: "/images/milkshakes.jpg",
     label: "MILKSHAKE PHOTO",
+    alt: "Crzookie milkshakes",
     title: "Milkshakes",
     body: "Hand-spun thick shakes blended with our house-made ice cream.",
+  },
+];
+
+const bringCards = [
+  {
+    href: "/gift-boxes",
+    title: "Cookie Gift Boxes",
+    body: "6-packs and 12-packs, mix and match any flavors. Order ahead for pickup.",
+    cta: "See gift boxes",
+  },
+  {
+    href: "/catering",
+    title: "Catering",
+    body: "Warm cookies and cold scoops for birthdays, school events, weddings and work events.",
+    cta: "Plan an event",
+  },
+  {
+    href: "/corporate-gifts",
+    title: "Office & Client Gifts",
+    body: "Cookie boxes for clients, teams, meetings and the holidays.",
+    cta: "Corporate gifting",
+  },
+  {
+    href: "/wholesale",
+    title: "Wholesale & Recurring",
+    body: "Fresh cookies for cafes, coffee shops and offices on a regular schedule.",
+    cta: "Wholesale inquiry",
   },
 ];
 
@@ -39,30 +80,31 @@ export default function Home() {
       {/* ===== Section 1 — Hero ===== */}
       <section className="relative flex min-h-screen items-center justify-center overflow-hidden">
         {/* Full-bleed hero photo */}
-        <Photo src="/images/hero.jpg" label="HERO PHOTO" fill priority />
+        <Photo src="/images/hero.jpg" label="HERO PHOTO" alt="Inside Crzookie in Huntington Beach" fill priority />
         {/* Dark overlay for readability */}
         <div className="absolute inset-0 bg-navy/55" />
         {/* Subtle cookie/drip texture */}
         <div className="cookie-pattern absolute inset-0 opacity-[0.07]" />
 
         <div className="relative z-10 mx-auto max-w-4xl px-6 pt-24 text-center">
-          <Reveal>
-            <SectionEyebrow light>Huntington Beach, CA</SectionEyebrow>
-          </Reveal>
-          <Reveal delay={0.15}>
+          {/* Hero renders visible on first paint (no fade-in) so the H1 is a fast LCP. */}
+          <div>
+            <SectionEyebrow light>Cookie &amp; Ice Cream Shop · Huntington Beach, CA</SectionEyebrow>
+          </div>
+          <div>
             <h1 className="mt-4 font-display text-[clamp(3rem,8vw,6rem)] font-bold leading-[0.98] text-white">
               Warm Cookies. Cold Scoops. Pure HB.
             </h1>
-          </Reveal>
-          <Reveal delay={0.3}>
+          </div>
+          <div>
             <p className="mx-auto mt-6 max-w-2xl font-body text-[1.1rem] leading-relaxed text-white/90">
               Freshly baked cookies, handcrafted ice cream, dirty sodas, and
               hand-spun milkshakes, made daily in Huntington Beach.
             </p>
-          </Reveal>
-          <Reveal delay={0.45}>
+          </div>
+          <div>
             <div className="mt-9 flex flex-col items-center justify-center gap-5">
-              <Button href={links.toastOrder} variant="primary" size="xl" external>
+              <Button href={links.toastOrder} variant="primary" size="xl" external cta="hero">
                 Order Pickup
               </Button>
               <div className="flex items-center gap-6 font-body text-xl font-medium text-white/90">
@@ -87,7 +129,7 @@ export default function Home() {
                 </a>
               </div>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -140,10 +182,40 @@ export default function Home() {
           </Reveal>
 
           <Reveal delay={0.15} className="mt-8 text-center">
-            <Button href="/contact#catering" variant="primary" size="lg">
+            <Button href="/catering" variant="primary" size="lg" cta="home_catering">
               Start a Catering Inquiry
             </Button>
           </Reveal>
+        </div>
+      </section>
+
+      {/* ===== Section 2c — Bring Something ===== */}
+      <section className="bg-white py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <SectionEyebrow>Bring Something Good</SectionEyebrow>
+            <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3rem)] text-ink">
+              Headed Somewhere? Bring Crzookie.
+            </h2>
+            <p className="mt-5 font-body leading-relaxed text-ink-mid">
+              Cookie boxes for parties, hosts and thank-yous, treats for the
+              office, and recurring orders for businesses.
+            </p>
+          </Reveal>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {bringCards.map((c, i) => (
+              <Reveal key={c.href} delay={i * 0.08} className="h-full">
+                <Link
+                  href={c.href}
+                  className="flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-offwhite p-6 shadow-card transition-transform duration-300 hover:-translate-y-1"
+                >
+                  <h3 className="font-display text-xl text-ink">{c.title}</h3>
+                  <p className="mt-2 flex-1 font-body text-sm leading-relaxed text-ink-mid">{c.body}</p>
+                  <span className="mt-4 font-body text-sm font-medium text-blue-deep">{c.cta} →</span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -209,7 +281,7 @@ export default function Home() {
             {featured.map((card, i) => (
               <Reveal key={card.title} delay={i * 0.1} className="h-full">
                 <article className="flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] bg-white shadow-card transition-transform duration-300 hover:-translate-y-1">
-                  <Photo src={card.src} label={card.label} ratio="1 / 1" rounded={false} />
+                  <Photo src={card.src} label={card.label} alt={card.alt} ratio="1 / 1" rounded={false} />
                   <div className="p-5">
                     <h3 className="font-display text-lg text-ink">{card.title}</h3>
                     <p className="mt-2 font-body text-sm leading-relaxed text-ink-mid">
@@ -233,7 +305,7 @@ export default function Home() {
       <section className="bg-white py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2">
           <Reveal>
-            <Photo src="/images/story.png" label="STORY PHOTO" ratio="4 / 3" />
+            <Photo src="/images/story.png" label="STORY PHOTO" alt="Crzookie founder story" ratio="4 / 3" />
           </Reveal>
           <Reveal delay={0.15}>
             <SectionEyebrow>Our Story</SectionEyebrow>

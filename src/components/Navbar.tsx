@@ -60,7 +60,8 @@ export default function Navbar() {
             href={links.toastOrder}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-pink px-5 py-2.5 font-body text-sm font-medium text-white shadow-card transition-all duration-300 hover:bg-pink-dark hover:-translate-y-0.5"
+            data-cta="nav"
+            className="rounded-full bg-pink-deep px-5 py-2.5 font-body text-sm font-medium text-white shadow-card transition-all duration-300 hover:bg-pink-deeper hover:-translate-y-0.5"
           >
             Order Pickup
           </a>
@@ -118,7 +119,8 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="mt-2 rounded-full bg-pink px-5 py-3 text-center font-body text-base font-medium text-white shadow-card"
+              data-cta="nav_mobile"
+              className="mt-2 rounded-full bg-pink-deep px-5 py-3 text-center font-body text-base font-medium text-white shadow-card"
             >
               Order Pickup
             </a>

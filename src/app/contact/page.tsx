@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
 import SectionEyebrow from "@/components/SectionEyebrow";
 import Reveal from "@/components/Reveal";
 import CateringForm from "@/components/CateringForm";
-import { business, hours } from "@/lib/site";
+import Button from "@/components/Button";
+import { business, hours, links } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact & Catering | Crzookie, Huntington Beach, CA",
+export const metadata = pageMeta({
+  title: "Visit Us: Hours, Directions & Contact",
   description:
-    "Find Crzookie at 20972 Magnolia St, Huntington Beach. Book catering for birthdays, corporate events, and weddings.",
-};
+    "Crzookie is at 20972 Magnolia St, Huntington Beach, CA 92646. Open 12pm to 10pm every day. Get directions, call, or order pickup online.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
@@ -16,12 +18,12 @@ export default function ContactPage() {
       {/* Find Us */}
       <section className="bg-white px-6 pb-20 pt-36">
         <div className="mx-auto max-w-6xl">
-          <Reveal className="text-center">
+          <div className="text-center">
             <SectionEyebrow>Come See Us</SectionEyebrow>
             <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4rem)] text-ink">
               Find Crzookie
             </h1>
-          </Reveal>
+          </div>
 
           <div className="mt-12 grid items-stretch gap-8 md:grid-cols-2">
             <Reveal className="h-full">
@@ -42,7 +44,19 @@ export default function ContactPage() {
                 <ul className="space-y-5 font-body text-ink">
                   <li className="flex gap-3">
                     <span aria-hidden>📍</span>
-                    <span>{business.address}</span>
+                    <span>
+                      {business.address}
+                      <br />
+                      <a
+                        href={business.directionsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-cta="contact"
+                        className="font-medium text-blue-deep hover:text-blue-deeper"
+                      >
+                        Get Directions →
+                      </a>
+                    </span>
                   </li>
                   <li className="flex gap-3">
                     <span aria-hidden>📞</span>
@@ -68,6 +82,15 @@ export default function ContactPage() {
                       </li>
                     ))}
                   </ul>
+                </div>
+
+                <div className="mt-7 flex flex-wrap gap-3 border-t border-line pt-6">
+                  <Button href={links.toastOrder} variant="pink" external cta="contact">
+                    Order Pickup
+                  </Button>
+                  <Button href="/catering" variant="primary" cta="contact">
+                    Catering
+                  </Button>
                 </div>
               </div>
             </Reveal>

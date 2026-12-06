@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
 import { links } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Our Story | Crzookie, Huntington Beach, CA",
+export const metadata = pageMeta({
+  title: "Our Story",
   description:
-    "From a high school senior project to Huntington Beach's favorite dessert spot. The story of Crzookie, opened in March 2025.",
-};
+    "How a high school senior project became a Huntington Beach cookie and ice cream shop. Crzookie opened on Magnolia St in March 2025.",
+  path: "/our-story",
+});
 
 const stats = [
   { label: "Opened", value: "March 2025" },
@@ -20,7 +21,7 @@ export default function OurStoryPage() {
     <>
       {/* Hero photo */}
       <section className="relative flex h-[60vh] min-h-[420px] items-center justify-center overflow-hidden">
-        <Photo src="/images/story-hero.jpg" label="HERO STORY PHOTO" fill priority />
+        <Photo src="/images/story-hero.jpg" label="HERO STORY PHOTO" alt="Crzookie in Huntington Beach" fill priority />
         <div className="absolute inset-0 bg-navy/55" />
         <div className="relative z-10 px-6 text-center">
           <Reveal>

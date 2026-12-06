@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-type Variant = "primary" | "secondary" | "white" | "pink";
+type Variant = "primary" | "secondary" | "white" | "pink" | "outline";
 type Size = "md" | "lg" | "xl";
 
 type Props = {
@@ -10,6 +10,8 @@ type Props = {
   size?: Size;
   external?: boolean;
   className?: string;
+  /** Analytics label for where this CTA sits (read by ClickTracker). */
+  cta?: string;
 };
 
 const base =
@@ -24,14 +26,16 @@ const sizes: Record<Size, string> = {
 
 const variants: Record<Variant, string> = {
   // blue fill, white text
-  primary: "bg-blue text-white shadow-card hover:bg-blue-dark hover:-translate-y-0.5",
+  primary: "bg-blue-deep text-white shadow-card hover:bg-blue-deeper hover:-translate-y-0.5",
   // white/transparent outline (for dark/photo backgrounds)
   secondary:
     "border-2 border-white text-white hover:bg-white hover:text-ink",
+  // dark outline (for white/light backgrounds)
+  outline: "border-2 border-ink/25 text-ink hover:border-ink hover:-translate-y-0.5",
   // white background, blue text (for colored backgrounds)
   white: "bg-white text-blue shadow-card hover:-translate-y-0.5 hover:shadow-pop",
   // bubblegum pink fill, white text
-  pink: "bg-pink text-white shadow-card hover:bg-pink-dark hover:-translate-y-0.5",
+  pink: "bg-pink-deep text-white shadow-card hover:bg-pink-deeper hover:-translate-y-0.5",
 };
 
 export default function Button({
@@ -41,13 +45,24 @@ export default function Button({
   size = "md",
   external = false,
   className = "",
+  cta,
 }: Props) {
   const classes = `${base} ${sizes[size]} ${variants[variant]} ${className}`;
   const isInternal = href.startsWith("/") && !external;
+  // Same-page anchors and tel:/mailto: links stay in the current tab.
+  const isSameTab = href.startsWith("#") || href.startsWith("tel:") || href.startsWith("mailto:");
+
+  if (isSameTab) {
+    return (
+      <a href={href} className={classes} data-cta={cta}>
+        {children}
+      </a>
+    );
+  }
 
   if (isInternal) {
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} className={classes} data-cta={cta}>
         {children}
       </Link>
     );
@@ -59,6 +74,7 @@ export default function Button({
       target="_blank"
       rel="noopener noreferrer"
       className={classes}
+      data-cta={cta}
     >
       {children}
     </a>
