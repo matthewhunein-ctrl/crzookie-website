@@ -31,7 +31,7 @@ export const business = {
 
 export const hours = [
   { days: "Mon – Thu", time: "12pm – 10pm" },
-  { days: "Fri – Sat", time: "12pm – 11pm" },
+  { days: "Fri – Sat", time: "12pm – 10pm" },
   { days: "Sun", time: "12pm – 10pm" },
 ] as const;
 
