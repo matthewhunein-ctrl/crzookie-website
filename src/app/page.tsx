@@ -62,8 +62,8 @@ export default function Home() {
           </Reveal>
           <Reveal delay={0.45}>
             <div className="mt-9 flex flex-col items-center justify-center gap-5">
-              <Button href={links.uberEats} variant="primary" size="xl" external>
-                Order Now
+              <Button href={links.toastOrder} variant="primary" size="xl" external>
+                Order Pickup
               </Button>
               <div className="flex items-center gap-6 font-body text-xl font-medium text-white/90">
                 <a

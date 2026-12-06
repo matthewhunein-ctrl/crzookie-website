@@ -7,7 +7,7 @@ import { links } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Menu | Crzookie, Huntington Beach, CA",
   description:
-    "Fresh-baked cookies, handcrafted ice cream, and dirty sodas, made in-house daily in Huntington Beach. Order on Uber Eats or DoorDash.",
+    "Fresh-baked cookies, handcrafted ice cream, and dirty sodas, made in-house daily in Huntington Beach. Order pickup online, or delivery on Uber Eats or DoorDash.",
 };
 
 type Item = { name: string; tags?: { label: string; tone: "diet" | "pct" }[] };
@@ -118,7 +118,10 @@ export default function MenuPage() {
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Button href={links.uberEats} variant="primary" size="lg" external>
+            <Button href={links.toastOrder} variant="primary" size="lg" external>
+              Order Pickup
+            </Button>
+            <Button href={links.uberEats} variant="secondary" size="lg" external>
               Order on Uber Eats
             </Button>
             <Button href={links.doorDash} variant="pink" size="lg" external>
@@ -229,6 +232,9 @@ export default function MenuPage() {
               Get it delivered, or swing by the shop in Huntington Beach.
             </p>
             <div className="mt-7 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <Button href={links.toastOrder} variant="pink" size="lg" external>
+                Order Pickup
+              </Button>
               <Button href={links.uberEats} variant="white" size="lg" external>
                 Order on Uber Eats
               </Button>

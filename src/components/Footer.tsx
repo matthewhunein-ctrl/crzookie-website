@@ -47,6 +47,11 @@ export default function Footer() {
             <h3 className="font-display text-lg text-pink">Order</h3>
             <ul className="mt-4 space-y-3 font-body text-sm text-white/80">
               <li>
+                <a className="hover:text-white" href={links.toastOrder} {...ext}>
+                  Order Pickup
+                </a>
+              </li>
+              <li>
                 <a className="hover:text-white" href={links.doorDash} {...ext}>
                   DoorDash
                 </a>

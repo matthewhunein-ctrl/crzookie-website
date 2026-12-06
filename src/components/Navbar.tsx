@@ -57,12 +57,12 @@ export default function Navbar() {
             </Link>
           ))}
           <a
-            href={links.uberEats}
+            href={links.toastOrder}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-full bg-pink px-5 py-2.5 font-body text-sm font-medium text-white shadow-card transition-all duration-300 hover:bg-pink-dark hover:-translate-y-0.5"
           >
-            Order Now
+            Order Pickup
           </a>
         </div>
 
@@ -114,13 +114,13 @@ export default function Navbar() {
               </Link>
             ))}
             <a
-              href={links.uberEats}
+              href={links.toastOrder}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
               className="mt-2 rounded-full bg-pink px-5 py-3 text-center font-body text-base font-medium text-white shadow-card"
             >
-              Order Now
+              Order Pickup
             </a>
           </div>
         </div>
