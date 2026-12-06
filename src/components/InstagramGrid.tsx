@@ -25,6 +25,7 @@ export default function InstagramGrid() {
           <Photo
             src={`/images/instagram-${i + 1}.jpg`}
             label={`INSTAGRAM PHOTO ${i + 1}`}
+            alt={`Crzookie Instagram post ${i + 1}`}
             ratio="1 / 1"
             rounded={false}
           />

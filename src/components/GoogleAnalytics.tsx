@@ -1,11 +1,12 @@
 import Script from "next/script";
 
-// Google Analytics 4 (GA4) — loads gtag site-wide.
-// GA4 "Enhanced measurement" (on by default) captures page views across
-// client-side navigations automatically.
-const GA_ID = "G-NZQ7ZCT69N";
+// Google Analytics 4 (gtag), loaded site-wide.
+// NEXT_PUBLIC_GA_ID overrides the property; "off" disables GA entirely.
+// Default is the property already live on the site, so tracking never drops.
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-NZQ7ZCT69N";
 
 export default function GoogleAnalytics() {
+  if (GA_ID === "off") return null;
   return (
     <>
       <Script
@@ -16,6 +17,7 @@ export default function GoogleAnalytics() {
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
+          window.gtag = gtag;
           gtag('js', new Date());
           gtag('config', '${GA_ID}');
         `}

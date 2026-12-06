@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
 import Button from "@/components/Button";
 import SectionEyebrow from "@/components/SectionEyebrow";
 import Reveal from "@/components/Reveal";
+import Link from "next/link";
 import { links } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Menu | Crzookie, Huntington Beach, CA",
+export const metadata = pageMeta({
+  title: "Menu: Cookies, Ice Cream & Dirty Sodas",
   description:
-    "Fresh-baked cookies, handcrafted ice cream, and dirty sodas, made in-house daily in Huntington Beach. Order pickup online, or delivery on Uber Eats or DoorDash.",
-};
+    "Crzookie menu and prices: 8 fresh-baked cookie flavors, 6 and 12 packs, 15 ice cream flavors, dirty sodas and milkshakes in Huntington Beach.",
+  path: "/menu",
+});
 
 type Item = {
   name: string;
@@ -202,14 +204,14 @@ export default function MenuPage() {
             delivery below, or come see us in Huntington Beach.
           </p>
 
-          <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row" data-cta="menu_top">
             <Button href={links.toastOrder} variant="primary" size="lg" external>
               Order Pickup
             </Button>
-            <Button href={links.uberEats} variant="secondary" size="lg" external>
+            <Button href={links.uberEats} variant="outline" size="lg" external>
               Order on Uber Eats
             </Button>
-            <Button href={links.doorDash} variant="pink" size="lg" external>
+            <Button href={links.doorDash} variant="outline" size="lg" external>
               Order on DoorDash
             </Button>
           </div>
@@ -226,6 +228,11 @@ export default function MenuPage() {
             </h2>
             <p className="mx-auto mt-3 max-w-xl font-body text-sm text-ink-mid">
               Thick, chewy, and baked fresh. Best eaten warm.
+            </p>
+            <p className="mx-auto mt-2 max-w-xl font-body text-sm">
+              <Link href="/gift-boxes" className="font-medium text-blue-deep hover:text-blue-deeper">
+                Bringing cookies to a party or giving a gift? See our 6 and 12 packs →
+              </Link>
             </p>
           </Reveal>
           <Reveal>
@@ -320,7 +327,7 @@ export default function MenuPage() {
             <p className="mt-3 font-body text-white/90">
               Get it delivered, or swing by the shop in Huntington Beach.
             </p>
-            <div className="mt-7 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <div className="mt-7 flex flex-col items-center justify-center gap-4 sm:flex-row" data-cta="menu_bottom">
               <Button href={links.toastOrder} variant="pink" size="lg" external>
                 Order Pickup
               </Button>

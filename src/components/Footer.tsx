@@ -1,14 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
-import { links, business, hours, nav } from "@/lib/site";
+import { links, business, hours, nav, businessNav } from "@/lib/site";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 export default function Footer() {
   return (
-    <footer className="bg-navy text-white">
+    <footer className="bg-navy text-white" data-cta="footer">
       <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8">
-        <div className="grid gap-12 md:grid-cols-[1.2fr_1fr_1fr]">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
           {/* Brand + visit */}
           <div>
             <Image
@@ -22,6 +22,16 @@ export default function Footer() {
             <address className="mt-3 space-y-1 font-body text-sm not-italic text-white/80">
               <p>{business.addressLine1}</p>
               <p>{business.addressLine2}</p>
+              <p>
+                <a
+                  className="hover:text-white"
+                  href={business.directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Get Directions
+                </a>
+              </p>
               <p>
                 <a className="hover:text-white" href={business.phoneHref}>
                   {business.phone}
@@ -64,10 +74,29 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* For business */}
+          <div>
+            <h3 className="font-display text-lg text-pink">For Business &amp; Events</h3>
+            <ul className="mt-4 space-y-3 font-body text-sm text-white/80">
+              {businessNav.map((item) => (
+                <li key={item.href}>
+                  <Link className="hover:text-white" href={item.href}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Explore */}
           <div>
             <h3 className="font-display text-lg text-pink">Explore</h3>
             <ul className="mt-4 space-y-3 font-body text-sm text-white/80">
+              <li>
+                <Link className="hover:text-white" href="/">
+                  Home
+                </Link>
+              </li>
               {nav.map((item) => (
                 <li key={item.href}>
                   <Link className="hover:text-white" href={item.href}>
@@ -85,7 +114,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 border-t border-white/10 pt-6 text-center font-body text-xs text-white/50">
-          © 2025 Crzookie. Huntington Beach, CA.
+          © {new Date().getFullYear()} Crzookie. Huntington Beach, CA.
         </div>
       </div>
     </footer>

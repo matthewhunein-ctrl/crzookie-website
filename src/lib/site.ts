@@ -16,6 +16,8 @@ export const links = {
   tiktok: "https://www.tiktok.com/@crzookie",
 } as const;
 
+export const siteUrl = "https://www.crzookie.com";
+
 export const business = {
   name: "Crzookie",
   address: "20972 Magnolia St, Huntington Beach, CA 92646",
@@ -25,6 +27,8 @@ export const business = {
   phoneHref: "tel:+17145943083",
   email: "info@crzookie.com",
   city: "Huntington Beach, CA",
+  directionsUrl:
+    "https://www.google.com/maps/dir/?api=1&destination=20972+Magnolia+St,+Huntington+Beach,+CA+92646",
   mapsEmbed:
     "https://www.google.com/maps?q=20972+Magnolia+St,+Huntington+Beach,+CA+92646&output=embed",
 } as const;
@@ -35,11 +39,69 @@ export const hours = [
   { days: "Sun", time: "12pm – 10pm" },
 ] as const;
 
-export const formspreeEndpoint = "https://formspree.io/f/xbdvznwy";
+// Machine-readable hours for structured data. Keep in sync with `hours` above.
+export const openingHours = {
+  days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+  opens: "12:00",
+  closes: "22:00",
+} as const;
+
+// Current cookie flavors (Toast menu, 2026-12-05). Used by the menu and gift box pages.
+export const cookieFlavors = [
+  "Salted Caramel",
+  "Triple Chocolate",
+  "S'mores",
+  "Reese's Peanut Butter Cup",
+  "Cookies & Cream",
+  "Snickerdoodle",
+  "Cinnamon Apple Pie",
+  "Pumpkin Walnut",
+] as const;
+
+// Pack prices exactly as listed on the Toast online menu (2026-12-05).
+export const packs = {
+  six: { name: "6 pack cookies", price: "22.00" },
+  twelve: { name: "12 pack cookies", price: "43.00" },
+} as const;
+
+// Inquiry forms post here (Formspree). Override with NEXT_PUBLIC_FORMSPREE_ENDPOINT.
+export const formspreeEndpoint =
+  process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || "https://formspree.io/f/xbdvznwy";
 
 export const nav = [
-  { label: "Home", href: "/" },
   { label: "Menu", href: "/menu" },
+  { label: "Gift Boxes", href: "/gift-boxes" },
+  { label: "Catering", href: "/catering" },
   { label: "Our Story", href: "/our-story" },
-  { label: "Contact", href: "/contact" },
+  { label: "Visit", href: "/contact" },
 ] as const;
+
+// "For business" links shown in the footer.
+export const businessNav = [
+  { label: "Catering", href: "/catering" },
+  { label: "Corporate & Office Gifts", href: "/corporate-gifts" },
+  { label: "Cookie Gift Boxes", href: "/gift-boxes" },
+  { label: "Wholesale & Recurring Orders", href: "/wholesale" },
+  { label: "FAQ", href: "/faq" },
+] as const;
+
+type ChangeFreq = "daily" | "weekly" | "monthly" | "yearly";
+export const sitemapRoutes: { path: string; changeFrequency: ChangeFreq; priority: number }[] = [
+  { path: "/", changeFrequency: "weekly", priority: 1 },
+  { path: "/menu", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/gift-boxes", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/catering", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/corporate-gifts", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/wholesale", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/contact", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/faq", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/our-story", changeFrequency: "yearly", priority: 0.5 },
+];
+
+// Shared Open Graph image.
+export const ogImage = {
+  url: "/images/hero.jpg",
+  width: 2600,
+  height: 1733,
+  alt: "Crzookie cookies and ice cream in Huntington Beach",
+};

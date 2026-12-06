@@ -9,6 +9,8 @@ type Props = {
   src: string;
   /** Alt text + the label shown on the fallback placeholder. */
   label: string;
+  /** Descriptive alt text. Falls back to the label. */
+  alt?: string;
   /** CSS aspect-ratio, e.g. "16 / 9", "1 / 1", "4 / 3". Ignored when `fill`. */
   ratio?: string;
   /** Full-bleed: absolutely fills the nearest positioned parent. */
@@ -23,6 +25,7 @@ type Props = {
 export default function Photo({
   src,
   label,
+  alt,
   ratio = "1 / 1",
   fill = false,
   rounded = true,
@@ -54,7 +57,7 @@ export default function Photo({
     >
       <Image
         src={src}
-        alt={label.toLowerCase()}
+        alt={alt ?? label.toLowerCase()}
         fill
         priority={priority}
         sizes={fill ? "100vw" : "(max-width: 768px) 100vw, 50vw"}

@@ -11,6 +11,11 @@
   --color-blue-dark: #4d82bd; /* hover/pressed */
   --color-pink: #f4a0c0; /* bubblegum pink — accents, borders */
   --color-pink-dark: #d6608b; /* pink text on light backgrounds */
+  /* Deeper fills for white-text buttons (WCAG AA 4.5:1 with white text) */
+  --color-blue-deep: #3f73ad;
+  --color-blue-deeper: #356a9f;
+  --color-pink-deep: #c24a77;
+  --color-pink-deeper: #b03d68;
   --color-offwhite: #f9f7ff; /* cool near-white section backgrounds */
   --color-navy: #1a1f35; /* near-black footer / dark sections */
   --color-ink: #2d2d2d; /* body text */

@@ -45,7 +45,7 @@ const reviews: Review[] = [
 ];
 
 const Stars = () => (
-  <div className="flex gap-0.5" aria-label="5 out of 5 stars">
+  <div className="flex gap-0.5" role="img" aria-label="5 out of 5 stars">
     {Array.from({ length: 5 }).map((_, i) => (
       <svg key={i} width="18" height="18" viewBox="0 0 24 24" fill="#6b9fd4">
         <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.8 5.8 21l1.6-7L2 9.3l7.1-.6L12 2z" />
