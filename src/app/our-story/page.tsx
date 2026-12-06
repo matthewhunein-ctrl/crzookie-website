@@ -54,8 +54,8 @@ export default function OurStoryPage() {
               What started as a dessert concept became something the neighborhood
               actually needed: a place where warm cookies meet cold scoops, where
               the menu rotates with the seasons, and where the staff treats every
-              customer like a regular. Crzookie serves twelve freshly baked cookie
-              flavors, sixteen handcrafted ice cream flavors, dirty sodas, and
+              customer like a regular. Crzookie serves eight freshly baked cookie
+              flavors, fifteen handcrafted ice cream flavors, dirty sodas, and
               hand-spun milkshakes, all made fresh, in-house, every single day.
             </p>
           </Reveal>

@@ -10,57 +10,110 @@ export const metadata: Metadata = {
     "Fresh-baked cookies, handcrafted ice cream, and dirty sodas, made in-house daily in Huntington Beach. Order pickup online, or delivery on Uber Eats or DoorDash.",
 };
 
-type Item = { name: string; tags?: { label: string; tone: "diet" | "pct" }[] };
+type Item = {
+  name: string;
+  tags?: { label: string; tone: "diet" | "pct" }[];
+  price?: string;
+  description?: string;
+  outOfStock?: boolean;
+};
 
-const cookies: Item[] = [
-  { name: "Decadent Celebration" },
-  { name: "Reese's Peanut Butter Chunk" },
+const cookieFlavors: Item[] = [
+  { name: "Salted Caramel" },
+  { name: "Triple Chocolate" },
   { name: "S'mores" },
-  { name: "Sugar Crystal" },
-  { name: "Vanilla Chip Macadamia Nut" },
-  { name: "Cookies & Cream Decadent" },
-  { name: "Triple Chocolate Chip" },
-  { name: "Salted Caramel Cookie" },
-  { name: "Gluten-Free Chocolate Chip", tags: [{ label: "GF", tone: "diet" }] },
-  { name: "Gluten-Free Snickerdoodle", tags: [{ label: "GF", tone: "diet" }] },
-  { name: "Vegan Chocolate Chip", tags: [{ label: "Vegan", tone: "diet" }] },
+  { name: "Reese's Peanut Butter Cup" },
+  { name: "Cookies & Cream" },
+  { name: "Snickerdoodle" },
+  { name: "Cinnamon Apple Pie" },
+  { name: "Pumpkin Walnut" },
 ];
+
+const miniFlavors: Item[] = [
+  { name: "Mini Triple Chocolate" },
+  { name: "Mini Peanut Butter" },
+  { name: "Mini Snickerdoodle" },
+  { name: "Mini White Chocolate Macadamia" },
+  { name: "Mini Oatmeal Raisin" },
+  { name: "Mini Chocolate Chip" },
+];
+
+const cookieItems: Item[] = [
+  { name: "Single Cookie", price: "$5.00", description: "Freshly baked, warmed cookie!" },
+  {
+    name: "6 pack cookies",
+    price: "$22.00",
+    description:
+      "Six fresh-baked cookies, mix and match any flavors. Perfect for sharing, or not.",
+  },
+  {
+    name: "12 pack cookies",
+    price: "$43.00",
+    description:
+      "A dozen fresh-baked cookies, mix and match any flavors. Made for parties, offices and gifting.",
+  },
+  {
+    name: "Cookie & Scoop",
+    price: "$9.00",
+    description:
+      "Your choice of freshly baked, warmed cookie topped with your choice of creamy ice cream!",
+  },
+  { name: "Mini Cookie", price: "$3.25" },
+  { name: "Mini Cookie + Scoop", price: "$6.00" },
+  { name: "Cookie + 2 Scoops", price: "$11.00" },
+  { name: "2 cookies for $8", price: "$8.00" },
+  { name: "Cookie Scoop Specialty", price: "$10.50" },
+];
+
+const vegan = [{ label: "Vegan", tone: "diet" as const }];
 
 const iceCream: Item[] = [
-  { name: "Vanilla", tags: [{ label: "16%", tone: "pct" }] },
-  { name: "Chocolate", tags: [{ label: "16%", tone: "pct" }] },
-  { name: "Strawberry", tags: [{ label: "16%", tone: "pct" }] },
   { name: "Birthday Cake" },
-  { name: "Chocolate Peanut Butter Swirl" },
-  { name: "Kitty Kitty Bang Bang" },
-  { name: "Vanilla Oreo Oat", tags: [{ label: "Dairy-Free", tone: "diet" }] },
-  { name: "Munchy Madness" },
-  { name: "Mint Chip" },
-  { name: "Cinnamon Swirl" },
-  { name: "Dubai Chocolate" },
-  { name: "Sea Salt Caramel Truffle" },
-  { name: "Dulce de Leche" },
-  { name: "Mango" },
+  { name: "Chocolate" },
   { name: "Cookie Monster" },
-  { name: "Piña Colada" },
+  { name: "Kitty Kitty Bang Bang" },
+  { name: "Mint Chip" },
+  { name: "Mint Chip Oat (Vegan)", tags: vegan },
+  { name: "Munchie Madness" },
+  { name: "Strawberry" },
+  { name: "Vanilla Bean" },
+  { name: "Vanilla Chip Oat (Vegan)", tags: vegan },
+  { name: "Sea Salt Caramel Truffle" },
+  { name: "Chocolate PB Cup Swirl" },
+  { name: "Cookies N Creme" },
+  { name: "S'mores" },
+  { name: "Churro" },
 ];
 
-const dirtySodas: { name: string; desc: string }[] = [
-  { name: "Vanilla Pop", desc: "Draft Cola, Vanilla Syrup, Half & Half" },
-  { name: "Floatin' Dirty", desc: "Root Beer, Vanilla Syrup, Half & Half" },
-  { name: "Ginger Snap", desc: "Ginger Ale, Vanilla Syrup, Half & Half" },
-  { name: "Stormy Lemon", desc: "Starry Lemon Lime, Vanilla Syrup, Half & Half" },
-  { name: "Zero Chill", desc: "Zero Sugar Draft Cola, Cherry Syrup, Half & Half" },
-  { name: "Island Vibes", desc: "Pineapple Cream Soda, Coconut Syrup, Coconut Cream" },
-  { name: "Tropic Thunder", desc: "Starry Lemon Lime, Coconut Syrup, Coconut Cream" },
-  { name: "Pineapple Whip", desc: "Pineapple Cream Soda, Vanilla Syrup, Coconut Cream" },
-  { name: "Cherry Drip", desc: "Dr Pepper, Cherry Syrup, Coconut Syrup, Half & Half" },
-  { name: "Sunset Drizzle", desc: "Dr Pepper, Cherry Syrup, Coconut Syrup, Coconut Cream" },
-  { name: "Tropic Kick", desc: "Zero Sugar Red Bull, Coconut Syrup, Coconut Cream" },
-  { name: "Red Rush", desc: "Red Bull, Cherry Syrup, Coconut Cream" },
-  { name: "Shirley Buzz", desc: "Red Bull, Grenadine, Half & Half" },
-  { name: "Cream Fuel", desc: "Red Bull, Vanilla Syrup, Half & Half" },
-  { name: "Cherry Glow", desc: "Zero Sugar Draft Cola, Grenadine, Half & Half" },
+const iceCreamItems: Item[] = [
+  { name: "1 Scoop", price: "$5.00" },
+  { name: "Double Scoop", price: "$7.00" },
+  { name: "Single Scoop Specialty", price: "$6.00" },
+  { name: "Double Scoop-Specialty", price: "$8.00" },
+  { name: "Dubai Ice Cream Single Scoop", price: "$6.00", outOfStock: true },
+  { name: "Dubai Ice Cream Double Scoop", price: "$8.00", outOfStock: true },
+  { name: "1 Pint", price: "$10.00" },
+  { name: "Specialty Pint", price: "$11.00" },
+  { name: "Sandwich", price: "$11.00" },
+];
+
+const sodaItems: Item[] = [
+  {
+    name: "Dirty Soda",
+    price: "$5.00",
+    description:
+      "Refreshing blend of your favorite soda mixed with flavored syrup and a splash of cream!",
+  },
+  { name: "Dirty Soda w/ Red Bull", price: "$7.00" },
+  {
+    name: "Floats",
+    price: "$5.00",
+    description:
+      "Refreshing blend of your favorite soda topped with a scoop of your choice of ice cream!",
+  },
+  { name: "Soda", price: "$3.50" },
+  { name: "Milk", price: "$4.00" },
+  { name: "Water Bottle", price: "$1.00" },
 ];
 
 function Tag({ label, tone }: { label: string; tone: "diet" | "pct" }) {
@@ -101,6 +154,38 @@ function FlavorGrid({ items }: { items: Item[] }) {
   );
 }
 
+function PricedList({ items }: { items: Item[] }) {
+  return (
+    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {items.map((item) => (
+        <li
+          key={item.name}
+          className={`rounded-2xl bg-white p-5 shadow-card ${item.outOfStock ? "opacity-70" : ""}`}
+        >
+          <div className="flex items-baseline justify-between gap-3">
+            <h3 className="font-display text-xl font-semibold text-ink">
+              {item.name}
+            </h3>
+            <span className="shrink-0 font-display text-lg font-semibold text-blue">
+              {item.price}
+            </span>
+          </div>
+          {item.outOfStock && (
+            <p className="mt-1 font-body text-xs font-semibold uppercase tracking-wide text-pink-dark">
+              Currently out of stock
+            </p>
+          )}
+          {item.description && (
+            <p className="mt-1 font-body text-sm text-ink-mid">
+              {item.description}
+            </p>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function MenuPage() {
   return (
     <>
@@ -113,8 +198,8 @@ export default function MenuPage() {
           </h1>
           <p className="mx-auto mt-5 max-w-2xl font-body leading-relaxed text-ink-mid">
             Cookies baked fresh all day, handcrafted ice cream, and our
-            signature dirty sodas, all made in-house daily. Order for delivery
-            below, or come see us in Huntington Beach.
+            signature dirty sodas, all made in-house daily. Order for pickup or
+            delivery below, or come see us in Huntington Beach.
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -140,12 +225,23 @@ export default function MenuPage() {
               Cookies
             </h2>
             <p className="mx-auto mt-3 max-w-xl font-body text-sm text-ink-mid">
-              Thick, chewy, and baked to order in rotating flavors. Best eaten
-              warm.
+              Thick, chewy, and baked fresh. Best eaten warm.
             </p>
           </Reveal>
           <Reveal>
-            <FlavorGrid items={cookies} />
+            <PricedList items={cookieItems} />
+          </Reveal>
+          <Reveal className="mt-12">
+            <h3 className="mb-4 text-center font-display text-2xl font-semibold text-ink">
+              Cookie Flavors
+            </h3>
+            <FlavorGrid items={cookieFlavors} />
+          </Reveal>
+          <Reveal className="mt-12">
+            <h3 className="mb-4 text-center font-display text-2xl font-semibold text-ink">
+              Mini Cookie Flavors
+            </h3>
+            <FlavorGrid items={miniFlavors} />
           </Reveal>
         </div>
       </section>
@@ -160,47 +256,38 @@ export default function MenuPage() {
             </h2>
             <p className="mx-auto mt-3 max-w-xl font-body text-sm text-ink-mid">
               House-made flavors, classic scoops, and creative combinations,
-              including dairy-free options.
+              including vegan oat options.
             </p>
           </Reveal>
           <Reveal>
+            <PricedList items={iceCreamItems} />
+            <p className="mt-6 text-center font-body text-sm text-ink-mid">
+              Add a cone ($1.00) or toppings ($0.50) to any scoop.
+            </p>
+          </Reveal>
+          <Reveal className="mt-12">
+            <h3 className="mb-4 text-center font-display text-2xl font-semibold text-ink">
+              Ice Cream Flavors
+            </h3>
             <FlavorGrid items={iceCream} />
           </Reveal>
-          <p className="mt-6 text-center font-body text-xs text-ink-mid">
-            <span className="font-semibold text-blue">16%</span> = extra-creamy
-            16% butterfat · <span className="font-semibold text-pink-dark">Dairy-Free</span> = oat-milk based
-          </p>
         </div>
       </section>
 
-      {/* Dirty Sodas */}
+      {/* Soda & Floats */}
       <section className="bg-offwhite py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-6">
           <Reveal className="mb-10 text-center">
             <SectionEyebrow>The HB Way to Cool Down</SectionEyebrow>
             <h2 className="mt-2 font-display text-[clamp(2rem,4vw,2.75rem)] text-ink">
-              Dirty Sodas
+              Soda &amp; Floats
             </h2>
             <p className="mx-auto mt-3 max-w-xl font-body text-sm text-ink-mid">
-              Your favorite sodas leveled up with syrups and cream.
+              Dirty sodas, floats, and more cold drinks.
             </p>
           </Reveal>
           <Reveal>
-            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {dirtySodas.map((soda) => (
-                <li
-                  key={soda.name}
-                  className="rounded-2xl bg-white p-5 shadow-card"
-                >
-                  <h3 className="font-display text-xl font-semibold text-ink">
-                    {soda.name}
-                  </h3>
-                  <p className="mt-1 font-body text-sm text-ink-mid">
-                    {soda.desc}
-                  </p>
-                </li>
-              ))}
-            </ul>
+            <PricedList items={sodaItems} />
           </Reveal>
         </div>
       </section>
@@ -214,8 +301,10 @@ export default function MenuPage() {
               Milkshakes
             </h2>
             <p className="mx-auto mt-4 max-w-xl font-body leading-relaxed text-ink-mid">
-              Thick, hand-spun shakes made with any of our ice cream flavors.
-              Ask the team to build yours.
+              Thick, hand-spun shakes made with any of our 15 ice cream flavors.
+            </p>
+            <p className="mt-4 font-display text-2xl font-semibold text-blue">
+              $8.00
             </p>
           </Reveal>
         </div>
