@@ -11,19 +11,19 @@ const featured = [
     src: "/images/cookies.jpg",
     label: "COOKIE PHOTO",
     title: "Warm Cookies",
-    body: "Thick, chewy, and baked to order in eleven rotating flavors. Best eaten warm.",
+    body: "Thick, chewy, and baked to order in eight cookie flavors, plus minis. Best eaten warm.",
   },
   {
     src: "/images/ice-cream.jpg",
     label: "ICE CREAM PHOTO",
     title: "Ice Cream Scoops",
-    body: "Sixteen house-made flavors including Dubai Chocolate, Kitty Kitty Bang Bang, and Sea Salt Caramel Truffle.",
+    body: "Fifteen house-made flavors including Kitty Kitty Bang Bang and Sea Salt Caramel Truffle.",
   },
   {
     src: "/images/dirty-sodas.jpg",
     label: "DIRTY SODA PHOTO",
     title: "Dirty Sodas",
-    body: "Your favorite sodas leveled up with cream, syrups, and a splash of fruit.",
+    body: "Your favorite sodas leveled up with flavored syrup and a splash of cream.",
   },
   {
     src: "/images/milkshakes.jpg",
@@ -62,8 +62,8 @@ export default function Home() {
           </Reveal>
           <Reveal delay={0.45}>
             <div className="mt-9 flex flex-col items-center justify-center gap-5">
-              <Button href={links.uberEats} variant="primary" size="xl" external>
-                Order Now
+              <Button href={links.toastOrder} variant="primary" size="xl" external>
+                Order Pickup
               </Button>
               <div className="flex items-center gap-6 font-body text-xl font-medium text-white/90">
                 <a
@@ -199,7 +199,7 @@ export default function Home() {
               Something for Every Craving
             </h2>
             <p className="mt-5 font-body leading-relaxed text-ink-mid">
-              Eleven cookie flavors baked fresh all day, sixteen unique ice cream
+              Eight cookie flavors baked fresh all day, fifteen unique ice cream
               flavors, refreshing dirty sodas, and hand-spun milkshakes. Mix,
               match, and build your perfect dessert.
             </p>
