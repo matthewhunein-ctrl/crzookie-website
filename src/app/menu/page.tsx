@@ -193,7 +193,8 @@ export default function MenuPage() {
     <>
       {/* Hero */}
       <section className="bg-white px-6 pb-14 pt-36 text-center">
-        <Reveal className="mx-auto max-w-3xl">
+        {/* Visible on first paint (no fade-in) for a fast LCP. */}
+        <div className="mx-auto max-w-3xl">
           <SectionEyebrow>The Menu</SectionEyebrow>
           <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4rem)] text-ink">
             What We&apos;re Serving
@@ -215,7 +216,7 @@ export default function MenuPage() {
               Order on DoorDash
             </Button>
           </div>
-        </Reveal>
+        </div>
       </section>
 
       {/* Cookies */}

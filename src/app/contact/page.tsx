@@ -18,12 +18,12 @@ export default function ContactPage() {
       {/* Find Us */}
       <section className="bg-white px-6 pb-20 pt-36">
         <div className="mx-auto max-w-6xl">
-          <Reveal className="text-center">
+          <div className="text-center">
             <SectionEyebrow>Come See Us</SectionEyebrow>
             <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4rem)] text-ink">
               Find Crzookie
             </h1>
-          </Reveal>
+          </div>
 
           <div className="mt-12 grid items-stretch gap-8 md:grid-cols-2">
             <Reveal className="h-full">

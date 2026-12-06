@@ -20,7 +20,7 @@ type Field = {
 
 const fieldBase =
   "w-full rounded-xl border border-line bg-white px-4 py-3 font-body text-sm text-ink placeholder:text-ink-mid/70 focus:border-blue focus:outline-none focus:ring-2 focus:ring-blue/30";
-const labelBase = "mb-1.5 block font-body text-sm font-medium text-blue-dark";
+const labelBase = "mb-1.5 block font-body text-sm font-medium text-blue-deep";
 
 const contactFields: Field[] = [
   { name: "name", label: "Name", required: true, placeholder: "Your name" },

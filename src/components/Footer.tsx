@@ -18,7 +18,7 @@ export default function Footer() {
               height={54}
               className="h-12 w-auto"
             />
-            <h3 className="mt-6 font-display text-lg text-pink">Visit Us</h3>
+            <h2 className="mt-6 font-display text-lg text-pink">Visit Us</h2>
             <address className="mt-3 space-y-1 font-body text-sm not-italic text-white/80">
               <p>{business.addressLine1}</p>
               <p>{business.addressLine2}</p>
@@ -54,7 +54,7 @@ export default function Footer() {
 
           {/* Order */}
           <div>
-            <h3 className="font-display text-lg text-pink">Order</h3>
+            <h2 className="font-display text-lg text-pink">Order</h2>
             <ul className="mt-4 space-y-3 font-body text-sm text-white/80">
               <li>
                 <a className="hover:text-white" href={links.toastOrder} {...ext}>
@@ -76,7 +76,7 @@ export default function Footer() {
 
           {/* For business */}
           <div>
-            <h3 className="font-display text-lg text-pink">For Business &amp; Events</h3>
+            <h2 className="font-display text-lg text-pink">For Business &amp; Events</h2>
             <ul className="mt-4 space-y-3 font-body text-sm text-white/80">
               {businessNav.map((item) => (
                 <li key={item.href}>
@@ -90,7 +90,7 @@ export default function Footer() {
 
           {/* Explore */}
           <div>
-            <h3 className="font-display text-lg text-pink">Explore</h3>
+            <h2 className="font-display text-lg text-pink">Explore</h2>
             <ul className="mt-4 space-y-3 font-body text-sm text-white/80">
               <li>
                 <Link className="hover:text-white" href="/">

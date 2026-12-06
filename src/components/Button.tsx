@@ -49,6 +49,16 @@ export default function Button({
 }: Props) {
   const classes = `${base} ${sizes[size]} ${variants[variant]} ${className}`;
   const isInternal = href.startsWith("/") && !external;
+  // Same-page anchors and tel:/mailto: links stay in the current tab.
+  const isSameTab = href.startsWith("#") || href.startsWith("tel:") || href.startsWith("mailto:");
+
+  if (isSameTab) {
+    return (
+      <a href={href} className={classes} data-cta={cta}>
+        {children}
+      </a>
+    );
+  }
 
   if (isInternal) {
     return (
