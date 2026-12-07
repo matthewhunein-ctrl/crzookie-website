@@ -4,6 +4,7 @@ import Reveal from "@/components/Reveal";
 import Link from "next/link";
 import { links } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
+import { MoreFromCrzookie } from "@/components/LandingBits";
 
 export const metadata = pageMeta({
   title: "Menu: Cookies, Ice Cream & Dirty Sodas",
@@ -342,6 +343,9 @@ export default function MenuPage() {
           </Reveal>
         </div>
       </section>
+      <div className="bg-white">
+        <MoreFromCrzookie exclude="/menu" />
+      </div>
     </>
   );
 }

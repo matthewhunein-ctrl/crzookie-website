@@ -9,7 +9,8 @@
     "dev": "next dev --webpack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:site": "node scripts/check-site.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.23.0",

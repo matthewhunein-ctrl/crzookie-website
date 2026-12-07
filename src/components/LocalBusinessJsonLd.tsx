@@ -14,7 +14,7 @@ export default function LocalBusinessJsonLd() {
     url: siteUrl,
     image: [`${siteUrl}/images/hero.jpg`, `${siteUrl}/logo.png`],
     logo: `${siteUrl}/logo.png`,
-    telephone: "+1-714-594-3083",
+    telephone: business.phoneSchema,
     email: business.email,
     address: {
       "@type": "PostalAddress",
