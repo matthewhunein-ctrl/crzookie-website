@@ -1,5 +1,5 @@
 import JsonLd from "./JsonLd";
-import { siteUrl, business, links, openingHours } from "@/lib/site";
+import { siteUrl, business, links, openingHours, holidayHours } from "@/lib/site";
 
 // LocalBusiness structured data (Bakery + IceCreamShop). Verified facts only:
 // no ratings, coordinates or price range until they are confirmed.
@@ -32,6 +32,14 @@ export default function LocalBusinessJsonLd() {
         closes: openingHours.closes,
       },
     ],
+    // Holiday hours. Closed days use opens/closes 00:00 per Google's guidance.
+    specialOpeningHoursSpecification: holidayHours.items.map((h) => ({
+      "@type": "OpeningHoursSpecification",
+      validFrom: h.date,
+      validThrough: h.date,
+      opens: h.opens,
+      closes: h.closes,
+    })),
     hasMenu: `${siteUrl}/menu`,
     servesCuisine: ["Desserts", "Cookies", "Ice Cream"],
     foundingDate: "2025-03",

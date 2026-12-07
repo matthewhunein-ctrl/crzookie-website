@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { links, business, hours, nav, businessNav } from "@/lib/site";
+import { links, business, hours, nav, businessNav, holidayHours } from "@/lib/site";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -47,6 +47,14 @@ export default function Footer() {
               {hours.map((h) => (
                 <li key={h.days}>
                   <span className="text-white/80">{h.days}:</span> {h.time}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 font-body text-sm text-white/80">Holiday hours</p>
+            <ul className="mt-1 space-y-0.5 font-body text-xs text-white/60">
+              {holidayHours.items.map((h) => (
+                <li key={h.date}>
+                  <span className="text-white/80">{h.day.split(", ")[1]}:</span> {h.time}
                 </li>
               ))}
             </ul>

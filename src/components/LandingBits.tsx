@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Button from "./Button";
 import SectionEyebrow from "./SectionEyebrow";
-import { links, christmasDeadlines, cateringDelivery } from "@/lib/site";
+import { links, christmasDeadlines, cateringDelivery, holidayHours } from "@/lib/site";
 
 // Shared building blocks for the landing pages (same design language as the rest of the site).
 
@@ -179,8 +179,28 @@ export function ChristmasDeadlines({ id = "christmas" }: { id?: string }) {
           ))}
         </ul>
         <p className="mx-auto mt-5 max-w-xl font-body text-sm text-ink-mid">{christmasDeadlines.after}</p>
+        <div id="holiday-hours" className="mt-10 scroll-mt-24">
+          <h3 className="font-display text-2xl text-ink">{holidayHours.title}</h3>
+          <HolidayHoursList className="mx-auto mt-4 max-w-md" />
+        </div>
       </div>
     </section>
+  );
+}
+
+export function HolidayHoursList({ className = "", dark = false }: { className?: string; dark?: boolean }) {
+  return (
+    <div className={className}>
+      <ul className={`space-y-1.5 font-body text-sm ${dark ? "text-white/60" : "text-ink-mid"}`}>
+        {holidayHours.items.map((h) => (
+          <li key={h.date} className="flex justify-between gap-4">
+            <span>{h.day}</span>
+            <span className={dark ? "text-white/80" : "font-medium text-ink"}>{h.time}</span>
+          </li>
+        ))}
+      </ul>
+      <p className={`mt-2 font-body text-xs ${dark ? "text-white/50" : "text-ink-mid"}`}>{holidayHours.note}</p>
+    </div>
   );
 }
 

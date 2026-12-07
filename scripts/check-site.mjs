@@ -43,6 +43,8 @@ if (!site.includes('phoneSchema: "+1-714-594-3083"')) errors.push("business.phon
 if (!site.includes('phone: "(714) 594-3083"')) errors.push("business.phone must be (714) 594-3083");
 if (!site.includes('phoneHref: "tel:+17145943083"')) errors.push("business.phoneHref must be tel:+17145943083");
 if (!jsonld.includes("telephone: business.phoneSchema")) errors.push("LocalBusinessJsonLd telephone must use business.phoneSchema");
+if (!jsonld.includes("specialOpeningHoursSpecification: holidayHours")) errors.push("LocalBusinessJsonLd must publish holidayHours as specialOpeningHoursSpecification");
+if (!site.includes("export const holidayHours")) errors.push("holidayHours missing from src/lib/site.ts");
 if (!site.includes("https://order.toasttab.com/online/cookie-creamery-20972-magnolia-st")) errors.push("Toast pickup URL missing");
 for (const ev of ["order_pickup_click", "delivery_click_doordash", "delivery_click_ubereats", "catering_inquiry_submit", "wholesale_inquiry_submit", "corporate_inquiry_submit", "partner_inquiry_submit", "phone_click", "directions_click"]) {
   if (!analytics.includes(`"${ev}"`)) errors.push(`GA4 event ${ev} missing from analytics.ts`);

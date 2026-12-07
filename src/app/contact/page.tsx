@@ -4,7 +4,7 @@ import CateringForm from "@/components/CateringForm";
 import Button from "@/components/Button";
 import { business, hours, links } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
-import { MoreFromCrzookie } from "@/components/LandingBits";
+import { MoreFromCrzookie, HolidayHoursList } from "@/components/LandingBits";
 
 export const metadata = pageMeta({
   title: "Visit Us: Hours, Directions & Contact",
@@ -83,6 +83,8 @@ export default function ContactPage() {
                       </li>
                     ))}
                   </ul>
+                  <h3 id="holiday-hours" className="mt-5 scroll-mt-24 font-display text-base text-ink">Holiday Hours</h3>
+                  <HolidayHoursList className="mt-2" />
                 </div>
 
                 <div className="mt-7 flex flex-wrap gap-3 border-t border-line pt-6">

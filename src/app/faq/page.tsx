@@ -2,7 +2,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { PageHero, RelatedLinks } from "@/components/LandingBits";
 import { pageMeta } from "@/lib/seo";
-import { business, cookieFlavors, packs, christmasDeadlines, cateringDelivery, publicPricing } from "@/lib/site";
+import { business, cookieFlavors, packs, christmasDeadlines, cateringDelivery, publicPricing, holidayHours } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "FAQ: Hours, Ordering, Flavors & Catering",
@@ -16,6 +16,11 @@ const faqs: { q: string; a: string; link?: { href: string; label: string } }[] =
   {
     q: "What are your hours?",
     a: "We're open every day from 12pm to 10pm.",
+  },
+  {
+    q: "What are your holiday hours?",
+    a: holidayHours.items.map((h) => `${h.day}: ${h.time}.`).join(" ") + " " + holidayHours.note,
+    link: { href: "/contact#holiday-hours", label: "Hours, map and directions" },
   },
   {
     q: "Where is Crzookie?",

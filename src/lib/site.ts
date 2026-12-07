@@ -142,7 +142,7 @@ export const cateringDelivery = {
   ],
 } as const;
 
-// Christmas 2026 advance-order deadlines (approved 2026-12-06). Holiday hours are NOT final; do not add them here.
+// Christmas 2026 advance-order deadlines (approved 2026-12-06).
 export const christmasDeadlines = {
   title: "Christmas Advance-Order Deadlines",
   items: [
@@ -151,4 +151,16 @@ export const christmasDeadlines = {
     { label: "Orders that need extra ice cream tubs", date: "Thursday, December 17" },
   ],
   after: "After the deadlines, in-store inventory is still available while it lasts. Large last-minute orders depend on capacity, so please ask first.",
+} as const;
+
+// Holiday hours 2026 (finalized by Matthew 2026-12-06 5:00 PM PT). Remove after Jan 2, 2027.
+export const holidayHours = {
+  title: "Holiday Hours",
+  items: [
+    { day: "Christmas Eve, Thu Dec 24", time: "12pm – 6pm", date: "2026-12-24", opens: "12:00", closes: "18:00" },
+    { day: "Christmas Day, Fri Dec 25", time: "Closed", date: "2026-12-25", opens: "00:00", closes: "00:00" },
+    { day: "New Year's Eve, Thu Dec 31", time: "12pm – 8pm", date: "2026-12-31", opens: "12:00", closes: "20:00" },
+    { day: "New Year's Day, Fri Jan 1", time: "12pm – 10pm", date: "2027-01-01", opens: "12:00", closes: "22:00" },
+  ],
+  note: "All other days we're open our regular hours, 12pm to 10pm.",
 } as const;
