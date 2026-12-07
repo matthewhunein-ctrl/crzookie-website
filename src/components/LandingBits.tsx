@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Button from "./Button";
 import SectionEyebrow from "./SectionEyebrow";
-import { links } from "@/lib/site";
+import { links, christmasDeadlines, cateringDelivery, holidayHours } from "@/lib/site";
 
 // Shared building blocks for the landing pages (same design language as the rest of the site).
 
@@ -137,5 +137,101 @@ export function RelatedLinks({ exclude }: { exclude: string }) {
         </nav>
       </div>
     </section>
+  );
+}
+
+// Pickup first (direct Toast ordering, no commission), delivery apps as a separate choice.
+export function OrderChoice({ cta, tone = "light" }: { cta: string; tone?: "light" | "dark" }) {
+  const sub = tone === "dark" ? "text-white/90" : "text-ink-mid";
+  return (
+    <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
+      <div className="flex flex-col items-center gap-2" data-cta={`${cta}_pickup`}>
+        <Button href={links.toastOrder} variant="pink" size="lg" external>
+          Order Pickup
+        </Button>
+        <p className={`font-body text-sm ${sub}`}>Order ahead online and pick it up at our Magnolia St shop.</p>
+      </div>
+      <div className="flex flex-col items-center gap-3" data-cta={`${cta}_delivery`}>
+        <p className={`font-body text-sm font-medium ${sub}`}>Want it delivered instead?</p>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Button href={links.doorDash} variant={tone === "dark" ? "secondary" : "outline"} external>
+            Delivery on DoorDash
+          </Button>
+          <Button href={links.uberEats} variant={tone === "dark" ? "secondary" : "outline"} external>
+            Delivery on Uber Eats
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ChristmasDeadlines({ id = "christmas" }: { id?: string }) {
+  return (
+    <section id={id} className="scroll-mt-24 bg-pink/10 py-14">
+      <div className="mx-auto max-w-3xl px-6 text-center">
+        <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.25rem)] text-ink">{christmasDeadlines.title}</h2>
+        <ul className="mx-auto mt-6 max-w-xl space-y-3 text-left font-body text-sm text-ink">
+          {christmasDeadlines.items.map((d) => (
+            <li key={d.label} className="rounded-xl bg-white p-4 shadow-card">
+              <span className="font-medium">{d.label}:</span> order by {d.date}
+            </li>
+          ))}
+        </ul>
+        <p className="mx-auto mt-5 max-w-xl font-body text-sm text-ink-mid">{christmasDeadlines.after}</p>
+        <div id="holiday-hours" className="mt-10 scroll-mt-24">
+          <h3 className="font-display text-2xl text-ink">{holidayHours.title}</h3>
+          <HolidayHoursList className="mx-auto mt-4 max-w-md" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function HolidayHoursList({ className = "", dark = false }: { className?: string; dark?: boolean }) {
+  return (
+    <div className={className}>
+      <ul className={`space-y-1.5 font-body text-sm ${dark ? "text-white/60" : "text-ink-mid"}`}>
+        {holidayHours.items.map((h) => (
+          <li key={h.date} className="flex justify-between gap-4">
+            <span>{h.day}</span>
+            <span className={dark ? "text-white/80" : "font-medium text-ink"}>{h.time}</span>
+          </li>
+        ))}
+      </ul>
+      <p className={`mt-2 font-body text-xs ${dark ? "text-white/50" : "text-ink-mid"}`}>{holidayHours.note}</p>
+    </div>
+  );
+}
+
+export function DeliveryTiers() {
+  return (
+    <div className="mx-auto max-w-3xl">
+      <p className="text-center font-body text-ink">{cateringDelivery.headline}</p>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        {cateringDelivery.tiers.map((t) => (
+          <div key={t.label} className="rounded-[var(--radius-card)] bg-white p-5 text-center shadow-card">
+            <h3 className="font-display text-lg text-ink">{t.label}</h3>
+            <p className="mt-1 font-body text-sm font-medium text-blue-deep">{t.fee}</p>
+            <p className="font-body text-xs text-ink-mid">{t.minimum}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function PriceCards({ items }: { items: readonly { name: string; price: string; minimum?: string; note?: string }[] }) {
+  return (
+    <div className="grid gap-5 sm:grid-cols-2">
+      {items.map((p) => (
+        <div key={p.name} className="rounded-[var(--radius-card)] bg-white p-6 text-center shadow-card">
+          <h3 className="font-display text-xl text-ink">{p.name}</h3>
+          <p className="mt-2 font-display text-xl font-semibold text-blue-deep">{p.price}</p>
+          {p.minimum && <p className="mt-1 font-body text-sm text-ink-mid">{p.minimum}</p>}
+          {p.note && <p className="mt-1 font-body text-sm text-ink-mid">{p.note}</p>}
+        </div>
+      ))}
+    </div>
   );
 }

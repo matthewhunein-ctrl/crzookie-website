@@ -3,9 +3,9 @@ import Button from "@/components/Button";
 import InquiryForm from "@/components/InquiryForm";
 import JsonLd from "@/components/JsonLd";
 import { businessId } from "@/components/LocalBusinessJsonLd";
-import { PageHero, Section, CardGrid, FormSection, RelatedLinks } from "@/components/LandingBits";
+import { PageHero, Section, CardGrid, FormSection, RelatedLinks, PriceCards, DeliveryTiers, ChristmasDeadlines } from "@/components/LandingBits";
 import { pageMeta } from "@/lib/seo";
-import { business, cookieFlavors, siteUrl } from "@/lib/site";
+import { business, cookieFlavors, siteUrl, publicPricing } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Cookie & Ice Cream Catering",
@@ -25,7 +25,7 @@ const events = [
 
 const steps = [
   { title: "1. Send the form", body: "Date, guest count, city and what you have in mind." },
-  { title: "2. We reply within 24 hours", body: "We confirm availability, options and a quote for your event." },
+  { title: "2. We reply within 24 hours", body: "We confirm availability, options and a final quote for your event." },
   { title: "3. Enjoy", body: "Warm cookies and cold scoops at your event." },
 ];
 
@@ -80,6 +80,35 @@ export default function CateringPage() {
           <Link href="/menu" className="font-medium text-blue-deep hover:text-blue-deeper">menu</Link>.
         </p>
       </Section>
+
+      <Section id="pricing" eyebrow="Starting Prices" title="Catering & Bulk Order Pricing">
+        <div className="mx-auto max-w-4xl space-y-10">
+          <div>
+            <h3 className="mb-4 text-center font-display text-2xl text-ink">Cookie & Scoop Bars</h3>
+            <PriceCards items={publicPricing.scoopBars} />
+            <p className="mt-3 text-center font-body text-sm text-ink-mid">{publicPricing.scoopBarNote}</p>
+          </div>
+          <div>
+            <h3 className="mb-4 text-center font-display text-2xl text-ink">Bulk Cookies</h3>
+            <PriceCards items={publicPricing.bulkCookies} />
+          </div>
+          <div>
+            <h3 className="mb-4 text-center font-display text-2xl text-ink">Bulk Ice Cream</h3>
+            <div className="mx-auto max-w-sm">
+              <PriceCards items={[publicPricing.bulkIceCream]} />
+            </div>
+          </div>
+          <p className="text-center font-body text-sm text-ink-mid">
+            Starting prices. Your final quote depends on your date, menu, quantity and location.
+          </p>
+        </div>
+      </Section>
+
+      <Section id="delivery" eyebrow="Pickup or Delivery" title="Catering Delivery" tone="white">
+        <DeliveryTiers />
+      </Section>
+
+      <ChristmasDeadlines />
 
       <Section eyebrow="How It Works" title="Three Easy Steps">
         <CardGrid items={steps} />

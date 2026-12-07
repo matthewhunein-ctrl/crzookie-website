@@ -2,7 +2,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { PageHero, RelatedLinks } from "@/components/LandingBits";
 import { pageMeta } from "@/lib/seo";
-import { business, cookieFlavors, packs } from "@/lib/site";
+import { business, cookieFlavors, packs, christmasDeadlines, cateringDelivery, publicPricing, holidayHours } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "FAQ: Hours, Ordering, Flavors & Catering",
@@ -18,18 +18,23 @@ const faqs: { q: string; a: string; link?: { href: string; label: string } }[] =
     a: "We're open every day from 12pm to 10pm.",
   },
   {
+    q: "What are your holiday hours?",
+    a: holidayHours.items.map((h) => `${h.day}: ${h.time}.`).join(" ") + " " + holidayHours.note,
+    link: { href: "/contact#holiday-hours", label: "Hours, map and directions" },
+  },
+  {
     q: "Where is Crzookie?",
     a: `We're at ${business.address}.`,
     link: { href: "/contact", label: "Hours, map and directions" },
   },
   {
     q: "Can I order ahead for pickup?",
-    a: "Yes. Order online through our Toast ordering page and pick it up at the shop.",
+    a: "Yes. Tap Order Pickup to order ahead on our own Toast ordering page and pick it up at the shop. It's the fastest way to skip the line.",
     link: { href: "/menu", label: "See the menu and order" },
   },
   {
     q: "Do you deliver?",
-    a: "Yes, through DoorDash and Uber Eats.",
+    a: "For everyday orders, yes, through DoorDash and Uber Eats. For catering and bulk orders we deliver ourselves: " + cateringDelivery.headline,
   },
   {
     q: "What cookie flavors do you have?",
@@ -41,13 +46,18 @@ const faqs: { q: string; a: string; link?: { href: string; label: string } }[] =
   },
   {
     q: "Can I buy cookies by the box?",
-    a: `Yes. A 6 pack is $${packs.six.price.replace(".00", "")} and a 12 pack is $${packs.twelve.price.replace(".00", "")}, mix and match any flavors.`,
+    a: `Yes. A 6 pack is $${packs.six.price.replace(".00", "")} and a 12 pack is $${packs.twelve.price.replace(".00", "")}, mix and match any flavors. ${publicPricing.giftBoxes.volumeNote}`,
     link: { href: "/gift-boxes", label: "Cookie gift boxes" },
   },
   {
     q: "Do you cater events?",
-    a: "Yes. We cater birthdays, work events, school events, weddings and more. Send a catering inquiry and we'll reply within 24 hours.",
+    a: "Yes. Cookie & Scoop Bars start at $9 per guest (30 guest minimum), Mini Cookie & Scoop Bars at $6 per guest (40 guest minimum), bulk cookies at $42 per dozen (2 dozen minimum), mini cookies at $28 per dozen (3 dozen minimum) and bulk ice cream at $150 per tub with cups and spoons included. Staffing is charged separately. Send a catering inquiry and we'll reply within 24 hours with a quote.",
     link: { href: "/catering", label: "Catering inquiry" },
+  },
+  {
+    q: "What are the Christmas order deadlines?",
+    a: christmasDeadlines.items.map((d) => `${d.label}: order by ${d.date}.`).join(" ") + " " + christmasDeadlines.after,
+    link: { href: "/gift-boxes#christmas", label: "Christmas gift boxes" },
   },
   {
     q: "Do you do corporate gifts?",
@@ -61,7 +71,7 @@ const faqs: { q: string; a: string; link?: { href: string; label: string } }[] =
   },
   {
     q: "Do you have a rewards program?",
-    a: "Yes. Join the Crzookie Crew: sign up and get $5 off, earn 1 point for every $1 you spend, and get a $5 reward at 50 points.",
+    a: "Yes. Join Crzookie Rewards through Toast when you order online or at the counter and earn rewards on your purchases.",
   },
   {
     q: "Do you host fundraisers?",

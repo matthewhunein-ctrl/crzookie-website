@@ -2,9 +2,9 @@ import Button from "@/components/Button";
 import InquiryForm from "@/components/InquiryForm";
 import JsonLd from "@/components/JsonLd";
 import { businessId } from "@/components/LocalBusinessJsonLd";
-import { PageHero, Section, CardGrid, FormSection, RelatedLinks } from "@/components/LandingBits";
+import { PageHero, Section, CardGrid, FormSection, RelatedLinks, ChristmasDeadlines } from "@/components/LandingBits";
 import { pageMeta } from "@/lib/seo";
-import { cookieFlavors, links, packs, siteUrl } from "@/lib/site";
+import { cookieFlavors, links, packs, siteUrl, publicPricing } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Cookie Gift Boxes: 6 Packs & 12 Packs",
@@ -81,7 +81,12 @@ export default function GiftBoxesPage() {
         <p className="mx-auto mt-8 max-w-2xl text-center font-body text-sm text-ink-mid">
           Flavors: {cookieFlavors.join(", ")}.
         </p>
+        <p className="mx-auto mt-3 max-w-2xl text-center font-body text-sm font-medium text-ink">
+          {publicPricing.giftBoxes.volumeNote}
+        </p>
       </Section>
+
+      <ChristmasDeadlines />
 
       <Section eyebrow="Good For" title="Something to Bring" tone="white">
         <CardGrid items={occasions} />

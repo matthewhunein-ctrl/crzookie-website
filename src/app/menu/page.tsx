@@ -4,7 +4,7 @@ import Reveal from "@/components/Reveal";
 import Link from "next/link";
 import { links } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
-import { MoreFromCrzookie } from "@/components/LandingBits";
+import { MoreFromCrzookie, OrderChoice } from "@/components/LandingBits";
 
 export const metadata = pageMeta({
   title: "Menu: Cookies, Ice Cream & Dirty Sodas",
@@ -327,18 +327,10 @@ export default function MenuPage() {
               Ready to order?
             </h2>
             <p className="mt-3 font-body text-white/90">
-              Get it delivered, or swing by the shop in Huntington Beach.
+              Order ahead for pickup at the shop in Huntington Beach, or get it delivered.
             </p>
-            <div className="mt-7 flex flex-col items-center justify-center gap-4 sm:flex-row" data-cta="menu_bottom">
-              <Button href={links.toastOrder} variant="pink" size="lg" external>
-                Order Pickup
-              </Button>
-              <Button href={links.uberEats} variant="white" size="lg" external>
-                Order on Uber Eats
-              </Button>
-              <Button href={links.doorDash} variant="secondary" size="lg" external>
-                Order on DoorDash
-              </Button>
+            <div className="mt-7">
+              <OrderChoice cta="menu_bottom" tone="dark" />
             </div>
           </Reveal>
         </div>
