@@ -107,3 +107,48 @@ export const ogImage = {
   height: 1733,
   alt: "Crzookie cookies and ice cream in Huntington Beach",
 };
+
+// ---------------------------------------------------------------------------
+// Approved PUBLIC starting prices (Matthew, consolidated authorization 2026-12-06).
+// Starting prices only. The internal volume ladder and wholesale prices are
+// private and must never be added to the site (check:site enforces this).
+export const publicPricing = {
+  giftBoxes: {
+    six: "$22",
+    twelve: "$43",
+    volumeNote: "Corporate and volume pricing available on inquiry.",
+  },
+  bulkCookies: [
+    { name: "Classic cookies", price: "Starting at $42 per dozen", minimum: "2 dozen minimum" },
+    { name: "Mini cookies", price: "Starting at $28 per dozen", minimum: "3 dozen minimum" },
+  ],
+  scoopBars: [
+    { name: "Classic Cookie & Scoop Bar", price: "Starting at $9 per guest", minimum: "30 guest minimum" },
+    { name: "Mini Cookie & Scoop Bar", price: "Starting at $6 per guest", minimum: "40 guest minimum" },
+  ],
+  scoopBarNote: "Staffing is charged separately.",
+  // No serving counts until the tub yield test is finished.
+  bulkIceCream: { name: "Bulk ice cream", price: "Starting at $150 per tub", note: "Cups and spoons included." },
+} as const;
+
+// Catering and bulk order delivery (public tiers up to 15 miles only).
+export const cateringDelivery = {
+  headline: "Delivery within 15 miles of our Huntington Beach shop; larger distances available on inquiry.",
+  tiers: [
+    { label: "Pickup at the shop", fee: "Free", minimum: "No minimum" },
+    { label: "Up to 5 miles", fee: "$25 delivery", minimum: "$100 order minimum" },
+    { label: "5 to 15 miles", fee: "$45 delivery", minimum: "$150 order minimum" },
+    { label: "Over 15 miles", fee: "By arrangement", minimum: "Ask us" },
+  ],
+} as const;
+
+// Christmas 2026 advance-order deadlines (approved 2026-12-06). Holiday hours are NOT final; do not add them here.
+export const christmasDeadlines = {
+  title: "Christmas Advance-Order Deadlines",
+  items: [
+    { label: "Standard Christmas orders", date: "Sunday, December 20 (end of day)" },
+    { label: "Large orders: 10+ dozen cookies, 25+ gift boxes, or staffed events", date: "Saturday, December 19" },
+    { label: "Orders that need extra ice cream tubs", date: "Thursday, December 17" },
+  ],
+  after: "After the deadlines, in-store inventory is still available while it lasts. Large last-minute orders depend on capacity, so please ask first.",
+} as const;

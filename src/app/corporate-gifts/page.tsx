@@ -1,8 +1,8 @@
 import Button from "@/components/Button";
 import InquiryForm from "@/components/InquiryForm";
-import { PageHero, Section, CardGrid, FormSection, RelatedLinks } from "@/components/LandingBits";
+import { PageHero, Section, CardGrid, FormSection, RelatedLinks, PriceCards, ChristmasDeadlines } from "@/components/LandingBits";
 import { pageMeta } from "@/lib/seo";
-import { business } from "@/lib/site";
+import { business, publicPricing } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Corporate & Office Cookie Gifts",
@@ -17,7 +17,7 @@ const uses = [
   { title: "Office meetings", body: "Make the Monday meeting the one people show up early for." },
   { title: "Holiday gifting", body: "Cookie boxes for your clients, team and partners this season." },
   { title: "Sales visits", body: "Bring something good to the front desk when you stop by a client." },
-  { title: "Recurring office treats", body: "Want cookies at the office on a regular schedule? Ask us about recurring orders." },
+  { title: "Recurring office treats", body: "Want cookies at the office on a regular schedule? Ask us about recurring business orders below." },
 ];
 
 const steps = [
@@ -46,7 +46,21 @@ export default function CorporateGiftsPage() {
         <CardGrid items={uses} />
       </Section>
 
-      <Section eyebrow="How It Works" title="Simple for Busy People" tone="white">
+      <Section id="pricing" eyebrow="Starting Prices" title="Cookie Gift Boxes" tone="white">
+        <div className="mx-auto max-w-3xl">
+          <PriceCards
+            items={[
+              { name: "6 Pack", price: publicPricing.giftBoxes.six, note: "Six fresh-baked cookies, mix and match flavors." },
+              { name: "12 Pack", price: publicPricing.giftBoxes.twelve, note: "Twelve fresh-baked cookies, mix and match flavors." },
+            ]}
+          />
+          <p className="mt-5 text-center font-body text-sm font-medium text-ink">{publicPricing.giftBoxes.volumeNote}</p>
+        </div>
+      </Section>
+
+      <ChristmasDeadlines />
+
+      <Section eyebrow="How It Works" title="Simple for Busy People" tone="offwhite">
         <CardGrid items={steps} />
       </Section>
 
@@ -56,6 +70,14 @@ export default function CorporateGiftsPage() {
         intro="Tell us the occasion, about how many boxes and when you need them. We'll get back to you within 24 hours."
       >
         <InquiryForm formType="corporate_gifting" notesPlaceholder="Recipients, flavors, delivery address, anything else…" submitLabel="Request a Quote" />
+      </FormSection>
+
+      <FormSection
+        id="recurring"
+        title="Recurring Business Orders"
+        intro="Want cookies for your office, clients or front desk every week or month? Tell us about your business and we'll set up a schedule that works."
+      >
+        <InquiryForm formType="partner" notesPlaceholder="How often, about how many, delivery or pickup, anything else…" submitLabel="Ask About Recurring Orders" />
       </FormSection>
 
       <RelatedLinks exclude="/corporate-gifts" />

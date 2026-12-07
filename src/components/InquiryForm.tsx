@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { formspreeEndpoint, business } from "@/lib/site";
-import { trackEvent, EVENTS } from "@/lib/analytics";
+import { trackEvent, EVENTS, INQUIRY_EVENTS } from "@/lib/analytics";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-export type FormType = "catering" | "corporate_gifting" | "gift_boxes" | "wholesale";
+export type FormType = "catering" | "corporate_gifting" | "gift_boxes" | "wholesale" | "partner";
 
 type Field = {
   name: string;
@@ -44,7 +44,7 @@ const FIELDS: Record<FormType, Field[]> = {
       name: "format",
       label: "What are you thinking?",
       type: "select",
-      options: ["Cookies and ice cream served", "Cookie drop-off", "Not sure yet"],
+      options: ["Cookie & Scoop Bar", "Mini Cookie & Scoop Bar", "Bulk cookies (drop-off)", "Bulk ice cream tubs", "Not sure yet"],
     },
   ],
   corporate_gifting: [
@@ -76,6 +76,18 @@ const FIELDS: Record<FormType, Field[]> = {
     },
     { name: "needed_by", label: "Needed By", type: "date" },
   ],
+  partner: [
+    ...contactFields,
+    { name: "company", label: "Company", required: true, placeholder: "Company name" },
+    {
+      name: "frequency",
+      label: "How often?",
+      type: "select",
+      options: ["Weekly", "Every two weeks", "Monthly", "Not sure yet"],
+    },
+    { name: "approx_quantity", label: "About how many boxes or dozens each time?", placeholder: "4 boxes" },
+    { name: "business_city", label: "City", placeholder: "Huntington Beach" },
+  ],
   wholesale: [
     ...contactFields,
     { name: "business_name", label: "Business Name", required: true, placeholder: "Business name" },
@@ -95,6 +107,7 @@ const SUBJECT: Record<FormType, string> = {
   corporate_gifting: "Website inquiry: Corporate gifting",
   gift_boxes: "Website inquiry: Gift box order",
   wholesale: "Website inquiry: Wholesale or recurring",
+  partner: "Website inquiry: Recurring business orders (partner)",
 };
 
 export default function InquiryForm({
@@ -121,7 +134,9 @@ export default function InquiryForm({
       });
       if (res.ok) {
         setStatus("success");
-        trackEvent(EVENTS.lead, { form_type: formType, page_path: window.location.pathname });
+        const params = { form_type: formType, page_path: window.location.pathname };
+        trackEvent(INQUIRY_EVENTS[formType], params);
+        trackEvent(EVENTS.lead, params);
         form.reset();
       } else {
         setStatus("error");

@@ -137,13 +137,20 @@ export default function Home() {
       <section className="bg-white py-24">
         <div className="mx-auto max-w-6xl px-6">
           <Reveal className="text-center">
-            <SectionEyebrow>Get It Delivered</SectionEyebrow>
+            <SectionEyebrow>Pickup or Delivery</SectionEyebrow>
             <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3rem)] text-ink">
               Order Your Way
             </h2>
           </Reveal>
 
-          <div className="mx-auto mt-12 grid max-w-3xl gap-6 sm:grid-cols-2">
+          <div className="mx-auto mt-8 flex flex-col items-center gap-2 text-center" data-cta="home_pickup">
+            <Button href={links.toastOrder} variant="pink" size="lg" external>
+              Order Pickup
+            </Button>
+            <p className="font-body text-sm text-ink-mid">Order ahead online and pick it up at our Magnolia St shop.</p>
+          </div>
+          <p className="mt-10 text-center font-body text-sm font-medium text-ink-mid">Want it delivered instead?</p>
+          <div className="mx-auto mt-4 grid max-w-3xl gap-6 sm:grid-cols-2" data-cta="home_delivery">
             <Reveal>
               <DeliveryCard
                 accent="var(--color-doordash)"
