@@ -91,15 +91,34 @@ export function FormSection({
   );
 }
 
+const relatedPages = [
+  { href: "/gift-boxes", label: "Cookie gift boxes" },
+  { href: "/catering", label: "Catering" },
+  { href: "/corporate-gifts", label: "Corporate & office gifts" },
+  { href: "/wholesale", label: "Wholesale & recurring orders" },
+  { href: "/menu", label: "Full menu" },
+  { href: "/faq", label: "FAQ" },
+];
+
+// Plain internal-link row (no CTA). Used on pages that already have their own order buttons.
+export function MoreFromCrzookie({ exclude }: { exclude?: string }) {
+  return (
+    <nav
+      aria-label="More from Crzookie"
+      className="mx-auto flex max-w-4xl flex-wrap justify-center gap-x-6 gap-y-2 px-6 py-10 font-body text-sm"
+    >
+      {relatedPages
+        .filter((l) => l.href !== exclude)
+        .map((l) => (
+          <Link key={l.href} href={l.href} className="font-medium text-blue-deep hover:text-blue-deeper">
+            {l.label}
+          </Link>
+        ))}
+    </nav>
+  );
+}
+
 export function RelatedLinks({ exclude }: { exclude: string }) {
-  const all = [
-    { href: "/gift-boxes", label: "Cookie gift boxes" },
-    { href: "/catering", label: "Catering" },
-    { href: "/corporate-gifts", label: "Corporate & office gifts" },
-    { href: "/wholesale", label: "Wholesale & recurring orders" },
-    { href: "/menu", label: "Full menu" },
-    { href: "/faq", label: "FAQ" },
-  ].filter((l) => l.href !== exclude);
   return (
     <section className="bg-white py-14">
       <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-6 text-center">
@@ -108,11 +127,13 @@ export function RelatedLinks({ exclude }: { exclude: string }) {
           Order Pickup
         </Button>
         <nav aria-label="More from Crzookie" className="flex flex-wrap justify-center gap-x-6 gap-y-2 font-body text-sm">
-          {all.map((l) => (
-            <Link key={l.href} href={l.href} className="font-medium text-blue-deep hover:text-blue-deeper">
-              {l.label}
-            </Link>
-          ))}
+          {relatedPages
+            .filter((l) => l.href !== exclude)
+            .map((l) => (
+              <Link key={l.href} href={l.href} className="font-medium text-blue-deep hover:text-blue-deeper">
+                {l.label}
+              </Link>
+            ))}
         </nav>
       </div>
     </section>

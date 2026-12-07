@@ -4,6 +4,7 @@ import CateringForm from "@/components/CateringForm";
 import Button from "@/components/Button";
 import { business, hours, links } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
+import { MoreFromCrzookie } from "@/components/LandingBits";
 
 export const metadata = pageMeta({
   title: "Visit Us: Hours, Directions & Contact",
@@ -119,6 +120,9 @@ export default function ContactPage() {
           </Reveal>
         </div>
       </section>
+      <div className="bg-white">
+        <MoreFromCrzookie exclude="/contact" />
+      </div>
     </>
   );
 }

@@ -25,6 +25,8 @@ export const business = {
   addressLine2: "Huntington Beach, CA 92646",
   phone: "(714) 594-3083",
   phoneHref: "tel:+17145943083",
+  // Schema.org / Business Profile format. Public business line only: Matthew's personal number must never appear on the site.
+  phoneSchema: "+1-714-594-3083",
   email: "info@crzookie.com",
   city: "Huntington Beach, CA",
   directionsUrl:

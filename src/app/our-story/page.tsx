@@ -2,6 +2,7 @@ import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
 import { links } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
+import { MoreFromCrzookie } from "@/components/LandingBits";
 
 export const metadata = pageMeta({
   title: "Our Story",
@@ -111,6 +112,9 @@ export default function OurStoryPage() {
           ))}
         </div>
       </section>
+      <div className="bg-white">
+        <MoreFromCrzookie exclude="" />
+      </div>
     </>
   );
 }
