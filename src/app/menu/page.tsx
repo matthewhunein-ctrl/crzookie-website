@@ -7,10 +7,11 @@ import { pageMeta } from "@/lib/seo";
 import { MoreFromCrzookie, OrderChoice } from "@/components/LandingBits";
 
 export const metadata = pageMeta({
-  title: "Menu: Cookies, Ice Cream & Dirty Sodas",
+  title: "Cookies, Ice Cream & Dirty Sodas Menu | Huntington Beach",
   description:
-    "Crzookie menu and prices: 8 fresh-baked cookie flavors, 6 and 12 packs, 15 ice cream flavors, dirty sodas and milkshakes in Huntington Beach.",
+    "15 ice cream flavors, warm cookies baked daily, dirty sodas and milkshakes on Magnolia St in Huntington Beach. Order pickup online.",
   path: "/menu",
+  absoluteTitle: true,
 });
 
 type Item = {
@@ -198,7 +199,7 @@ export default function MenuPage() {
         <div className="mx-auto max-w-3xl">
           <SectionEyebrow>The Menu</SectionEyebrow>
           <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4rem)] text-ink">
-            What We&apos;re Serving
+            Cookies, Ice Cream &amp; Dirty Sodas Menu
           </h1>
           <p className="mx-auto mt-5 max-w-2xl font-body leading-relaxed text-ink-mid">
             Cookies baked fresh all day, handcrafted ice cream, and our

@@ -11,7 +11,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Crzookie | Cookie & Ice Cream Shop in Huntington Beach, CA",
   description:
-    "Warm cookies baked fresh all day, house ice cream, dirty sodas and milkshakes at 20972 Magnolia St, Huntington Beach. Order pickup online.",
+    "Open daily until 10 PM. 15 house ice cream flavors and fresh-baked cookies at 20972 Magnolia St, Huntington Beach. Order pickup online.",
   path: "/",
   absoluteTitle: true,
 });

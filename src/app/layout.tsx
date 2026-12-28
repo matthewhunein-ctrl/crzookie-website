@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s | Crzookie Huntington Beach",
   },
   description:
-    "Warm cookies baked fresh all day, house ice cream, dirty sodas and milkshakes at 20972 Magnolia St, Huntington Beach. Order pickup online.",
+    "Open daily until 10 PM. 15 house ice cream flavors and fresh-baked cookies at 20972 Magnolia St, Huntington Beach. Order pickup online.",
   icons: {
     icon: "/logo.png",
     apple: "/logo.png",
